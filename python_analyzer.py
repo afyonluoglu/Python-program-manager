@@ -610,7 +610,13 @@ DOSYA LİSTESİ
                 content += f"\n[{folder}]\n"
             
             toplam_satir = 0
-            for file_path, rel_path in folder_files[folder]:
+            # Her klasör grubundaki dosyaları satır sayısına göre büyükten küçüğe sırala
+            sorted_folder_files = sorted(
+                folder_files[folder],
+                key=lambda item: results['file_details'][item[0]]['code_stats']['total_lines'],
+                reverse=True
+            )
+            for file_path, rel_path in sorted_folder_files:
                 file_stats = results['file_details'][file_path]['code_stats']
                 display_name = rel_path.replace('/', '\\')
                 content += f"{file_index:2d}. {display_name} ({file_stats['total_lines']:,} satır)\n"

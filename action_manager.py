@@ -126,13 +126,28 @@ class ActionManager:
         print(f"🔧 DEBUG: Sıkıştırma başlatılıyor - Kaynak: {abs_source_folder_path}")
         print(f"🔧 DEBUG: Exclusion pattern: '{exclusion_pattern}'")
         
+        cancel_event = threading.Event()
         thread = threading.Thread(target=operations.perform_compression_in_thread,
                                    args=(self.app, abs_source_folder_path, include_subfolders,
                                          abs_zip_file_path, normcase_abs_zip_file_path,
                                          abs_backup_dir_path, normcase_abs_backup_dir_path, folder_name,
-                                         BACKUP_FOLDER_BASENAME, file_pattern, exclusion_pattern))
+                                         BACKUP_FOLDER_BASENAME, file_pattern, exclusion_pattern,
+                                         cancel_event))
         thread.daemon = True
         thread.start()
+
+    def _handle_compression_cancelled(self, folder_name):
+        self.app.activity_progressbar.stop()
+        self.app.status_label.config(text="Sıkıştırma iptal edildi.")
+        self.app.update_idletasks()
+        self.app.long_operation_in_progress = False
+        print(f"🔧 DEBUG: Sıkıştırma kullanıcı tarafından iptal edildi: '{folder_name}'")
+        messagebox.showinfo("Sıkıştırma İptal Edildi",
+                            f"'{folder_name}' klasörünün sıkıştırması iptal edildi.",
+                            parent=self.app)
+        self.app.activity_progressbar.pack_forget()
+        self.app.status_label.config(text="Hazır.")
+        self.app.update_idletasks()
 
     def _handle_compression_success(self, folder_name, abs_zip_file_path, abs_backup_dir_path):
         self.app.activity_progressbar.stop()

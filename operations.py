@@ -9,15 +9,58 @@ import tempfile
 import fnmatch
 import subprocess
 import platform
+import time
+try:
+    import msvcrt  # Windows'ta tuş algılama için
+    _MSVCRT_AVAILABLE = True
+except ImportError:
+    _MSVCRT_AVAILABLE = False
 
 from exclusion_utils import ExclusionManager # Merkezi exclusion yönetimi
+
+# --- Sıkıştırma Yardımcı Thread Fonksiyonları ---
+def _compression_progress_reporter(stop_event, current_folder_ref):
+    """Her 5 saniyede bir terminale hangi klasörün sıkıştırıldığını yazar."""
+    time.sleep(5)  # İlk rapor 5 saniye sonra
+    while not stop_event.is_set():
+        folder = current_folder_ref[0]
+        if folder:
+            print(f"⏱️  [Sıkıştırma devam ediyor] Mevcut klasör: {folder}")
+        time.sleep(5)
+
+def _compression_esc_monitor(stop_event, cancel_event, current_folder_ref):
+    """ESC tuşunu izler; basılırsa terminalde iptal sorusunu sorar."""
+    if not _MSVCRT_AVAILABLE:
+        return
+    print("ℹ️  Sıkıştırma sırasında iptal etmek için ESC tuşuna basın.")
+    while not stop_event.is_set() and not cancel_event.is_set():
+        if msvcrt.kbhit():
+            key = msvcrt.getch()
+            if key == b'\x1b':  # ESC tuşu
+                folder = current_folder_ref[0]
+                print(f"\n⚠️  ESC algılandı. Şu an işlenen: {folder}")
+                print("❓ Sıkıştırma işlemini kesmek istiyor musunuz? (E/H): ", end='', flush=True)
+                try:
+                    response = input().strip().upper()
+                except Exception:
+                    response = 'H'
+                if response == 'E':
+                    print("🚫 Sıkıştırma iptal ediliyor...")
+                    cancel_event.set()
+                    break
+                else:
+                    print("✅ Sıkıştırma devam ediyor...")
+        time.sleep(0.1)
 
 # --- Sıkıştırma İşlemleri ---
 def perform_compression_in_thread(app_instance, abs_source_folder_path, include_subfolders,
                                   abs_zip_file_path, normcase_abs_zip_file_path,
                                   abs_backup_dir_path, normcase_abs_backup_dir_path, folder_name,
-                                  backup_dir_name, file_pattern="*.*", exclusion_pattern=""):
+                                  backup_dir_name, file_pattern="*.*", exclusion_pattern="",
+                                  cancel_event=None):
     """Sıkıştırma işlemini ayrı bir iş parçacığında gerçekleştirir."""
+    if cancel_event is None:
+        cancel_event = threading.Event()
     
     # ExclusionManager oluştur
     exclusion_manager = ExclusionManager(exclusion_pattern)
@@ -26,12 +69,40 @@ def perform_compression_in_thread(app_instance, abs_source_folder_path, include_
     print(f"🔧 DEBUG: Sıkıştırma thread başladı")
     print(f"🔧 DEBUG: Klasör pattern'leri: {debug_info['dir_patterns']}")
     print(f"🔧 DEBUG: Dosya pattern'leri: {debug_info['file_patterns']}")
-    
+
+    # Mevcut klasörü tutan paylaşımlı referans [0]: klasör adı
+    current_folder_ref = [abs_source_folder_path]
+    stop_event = threading.Event()
+
+    # İlerleme raporlayıcı ve ESC izleyici threadleri başlat
+    progress_thread = threading.Thread(
+        target=_compression_progress_reporter,
+        args=(stop_event, current_folder_ref),
+        daemon=True
+    )
+    esc_thread = threading.Thread(
+        target=_compression_esc_monitor,
+        args=(stop_event, cancel_event, current_folder_ref),
+        daemon=True
+    )
+    progress_thread.start()
+    esc_thread.start()
+    # print(f"🔧 DEBUG: İlerleme ve ESC izleyici threadler başlatıldı")
+
+    cancelled = False
     try:
         with zipfile.ZipFile(abs_zip_file_path, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
             if include_subfolders:
                 for root, dirs, files in os.walk(abs_source_folder_path, topdown=True):
+                    # İptal kontrolü
+                    if cancel_event.is_set():
+                        cancelled = True
+                        break
+
                     abs_current_root = os.path.abspath(root)
+                    # Mevcut klasörü güncelle
+                    current_folder_ref[0] = abs_current_root
+
                     if backup_dir_name in dirs:
                         potential_backup_path_in_dirs = os.path.abspath(os.path.join(abs_current_root, backup_dir_name))
                         if os.path.normcase(potential_backup_path_in_dirs) == normcase_abs_backup_dir_path:
@@ -43,12 +114,15 @@ def perform_compression_in_thread(app_instance, abs_source_folder_path, include_
                         if exclusion_manager.should_exclude_dir(dir_name):
                             dirs_to_remove.append(dir_name)
                             rel_dir_path = os.path.relpath(os.path.join(abs_current_root, dir_name), abs_source_folder_path)
-                            print(f"🔧 DEBUG: Klasör hariç tutuluyor: {rel_dir_path}")
+                            # print(f"🔧 DEBUG: Klasör hariç tutuluyor: {rel_dir_path}")
                     
                     for d in dirs_to_remove:
                         dirs.remove(d)
                     
                     for file_name in files:
+                        if cancel_event.is_set():
+                            cancelled = True
+                            break
                         if fnmatch.fnmatch(file_name, file_pattern): # Dosya deseni kontrolü
                             file_path_to_add = os.path.abspath(os.path.join(abs_current_root, file_name))
                             if os.path.normcase(file_path_to_add) == normcase_abs_zip_file_path:
@@ -58,8 +132,13 @@ def perform_compression_in_thread(app_instance, abs_source_folder_path, include_
                                 continue
                             arcname = os.path.relpath(file_path_to_add, abs_source_folder_path)
                             zf.write(file_path_to_add, arcname)
+                    if cancelled:
+                        break
             else:
                 for item_name in os.listdir(abs_source_folder_path):
+                    if cancel_event.is_set():
+                        cancelled = True
+                        break
                     item_path_to_check = os.path.join(abs_source_folder_path, item_name)
                     abs_item_path_to_check = os.path.abspath(item_path_to_check)
                     if os.path.normcase(abs_item_path_to_check) == normcase_abs_backup_dir_path:
@@ -72,13 +151,25 @@ def perform_compression_in_thread(app_instance, abs_source_folder_path, include_
                             if exclusion_manager.should_exclude_file(item_name):
                                 continue
                             zf.write(abs_item_path_to_check, item_name)
-        
-        print(f"🔧 DEBUG: Sıkıştırma tamamlandı: {abs_zip_file_path}")
-        app_instance.after(0, app_instance._handle_compression_success, folder_name, abs_zip_file_path, abs_backup_dir_path)
+
+        if cancelled:
+            print(f"🔧 DEBUG: Sıkıştırma iptal edildi, yarım kalan zip siliniyor: {abs_zip_file_path}")
+            if os.path.exists(abs_zip_file_path):
+                try:
+                    os.remove(abs_zip_file_path)
+                except OSError:
+                    pass
+            app_instance.after(0, app_instance._handle_compression_cancelled, folder_name)
+        else:
+            print(f"🔧 DEBUG: Sıkıştırma tamamlandı: {abs_zip_file_path}")
+            app_instance.after(0, app_instance._handle_compression_success, folder_name, abs_zip_file_path, abs_backup_dir_path)
 
     except Exception as e:
         print(f"🔧 DEBUG: Sıkıştırma hatası: {e}")
         app_instance.after(0, app_instance._handle_compression_error, folder_name, e, abs_zip_file_path)
+    finally:
+        stop_event.set()
+        # print(f"🔧 DEBUG: İlerleme ve ESC izleyici threadler durduruldu")
 
 # --- EXE'ye Çevirme İşlemleri ---
 def perform_exe_conversion_in_thread(app_instance, py_file_path, pyinstaller_executable):
@@ -245,7 +336,7 @@ def perform_word_search_in_thread(app, search_word, search_root_folder, file_siz
         global_exclusion = app.db.get_global_exclusion_list() or ""
         exclusion_manager = ExclusionManager(global_exclusion)
         
-        print(f"🔧 DEBUG: Kelime arama başladı - search_in_excluded: {search_in_excluded}")
+        # print(f"🔧 DEBUG: Kelime arama başladı - search_in_excluded: {search_in_excluded}")
         
         # Python dosyalarını tarar
         for root, dirs, files in os.walk(search_root_folder, topdown=True):
@@ -286,7 +377,7 @@ def perform_word_search_in_thread(app, search_word, search_root_folder, file_siz
                     except (UnicodeDecodeError, PermissionError, FileNotFoundError):
                         continue  # Dosya okunamıyorsa atla
         
-        print(f"🔧 DEBUG: Kelime arama tamamlandı - {len(found_items)} eşleşme bulundu")
+        # print(f"🔧 DEBUG: Kelime arama tamamlandı - {len(found_items)} eşleşme bulundu")
         
         # Ana thread'e sonucu gönder
         def show_word_results():
