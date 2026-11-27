@@ -4,7 +4,7 @@ import os
 import json
 import tkinter as tk
 from tkinter import ttk, messagebox
-from exclusion_utils import ExclusionManager
+from pm_exclusion_utils import ExclusionManager
 
 
 def show_json_viewer(app, file_path):
@@ -141,12 +141,15 @@ def show_folder_properties(app, folder_path):
         total_python_size = 0
         total_zip_size = 0
         total_HTML_size = 0
+        total_md_size = 0
         file_count = 0
         py_file_count = 0  
         zip_file_count = 0
         HTML_file_count = 0
+        md_file_count = 0
         py_line_count = 0
         HTML_line_count = 0
+        md_line_count = 0
         excluded_file_count = 0
         excluded_dir_count = 0
         
@@ -185,20 +188,31 @@ def show_folder_properties(app, folder_path):
                     HTML_file_count += 1
                     HTML_line_count += count_lines_in_a_file(HTML_file_count, file_path)
                     total_HTML_size += os.path.getsize(file_path)
+                if os.path.splitext(file)[1].lower() == ".md":
+                    md_file_count += 1
+                    md_line_count += count_lines_in_a_file(md_file_count, file_path)
+                    total_md_size += os.path.getsize(file_path)
         
         return (total_size, total_python_size, total_HTML_size, file_count, py_file_count, 
                 HTML_file_count, py_line_count, HTML_line_count, zip_file_count, total_zip_size, 
-                HTML_file_count, total_HTML_size, excluded_file_count, excluded_dir_count)
+                HTML_file_count, total_HTML_size, excluded_file_count, excluded_dir_count,
+                md_file_count, total_md_size, md_line_count)
 
     print(f"🔧 DEBUG: '{folder_path}' Klasör özellikleri hesaplanıyor...")
     print(f"🔧 DEBUG: Global exclusion list: {exclusion_manager.raw_patterns}")
     
     (folder_size, total_python_size, total_HTML_size, file_count, py_file_count, 
      HTML_file_count, py_line_count, HTML_line_count, zip_file_count, total_zip_size, 
-     _, _, excluded_file_count, excluded_dir_count) = calculate_folder_size(folder_path)
+     _, _, excluded_file_count, excluded_dir_count,
+     md_file_count, total_md_size, md_line_count) = calculate_folder_size(folder_path)
     
     result_HTML = f"HTML Dosya Sayısı: {HTML_file_count:,}\nToplam HTML Boyutu: {format_file_size(total_HTML_size)}\n" + \
             f"Toplam HTML Satır Sayısı: {HTML_line_count:,}" if HTML_file_count > 0 else ""
+
+    result_MD = f"MD Dosya Sayısı: {md_file_count:,}\nToplam MD Boyutu: {format_file_size(total_md_size)}\n" + \
+            f"Toplam MD Satır Sayısı: {md_line_count:,}" if md_file_count > 0 else ""
+    if result_HTML and result_MD:
+        result_HTML += "\n\n"
     
     result_ZIP = f"ZIP Dosya Sayısı: {zip_file_count:,}\nToplam ZIP Boyutu: {format_file_size(total_zip_size)}\n\n" if zip_file_count > 0 else ""
 
@@ -213,6 +227,7 @@ def show_folder_properties(app, folder_path):
              f"Toplam Python Kod Satırı: {py_line_count:,}\n\n" + \
              f"{result_ZIP}" + \
              f"{result_HTML}" + \
+             f"{result_MD}" + \
              f"{exclusion_info}"
 
     messagebox.showinfo("Klasör Özellikleri", sonuc)

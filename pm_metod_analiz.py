@@ -3,7 +3,7 @@ import os
 import tkinter as tk
 from tkinter import ttk
 from collections import defaultdict
-from python_editor import PythonEditor
+from pm_python_editor import PythonEditor
 
 from pm_method_core import (
     MethodVisitor,

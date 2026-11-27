@@ -7,8 +7,8 @@ import shutil
 import threading
 from datetime import datetime
 
-import operations # For calling threaded operations
-from utils import BACKUP_FOLDER_BASENAME # Yedekleme klasörü adı için
+import pm_operations as operations # For calling threaded operations
+from pm_utils import BACKUP_FOLDER_BASENAME # Yedekleme klasörü adı için
 
 class ActionManager:
     def __init__(self, app_instance):

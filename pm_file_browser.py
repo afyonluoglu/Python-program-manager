@@ -10,9 +10,9 @@ import subprocess # ZIP içeriğini göstermek için
 import platform # ZIP içeriğini göstermek için
 
 # Yerel modüllerden importlar (App'den çağrılacakları için App'in importlarına benzer)
-from db_manager import DatabaseManager # Sadece tip belirtmek için gerekebilir, App üzerinden erişilecek
-from utils import ICON_FOLDER, ICON_PYTHON_FILE, ICON_COMPRESS, ICON_EXECUTABLE, ICON_UNKNOWN, BACKUP_FOLDER_BASENAME # İkon sabitleri ve yedekleme klasörü adı
-from ui_dialogs import ZipContentsWindow # ZIP içeriği penceresi
+from pm_db_manager import DatabaseManager # Sadece tip belirtmek için gerekebilir, App üzerinden erişilecek
+from pm_utils import ICON_FOLDER, ICON_PYTHON_FILE, ICON_COMPRESS, ICON_EXECUTABLE, ICON_UNKNOWN, BACKUP_FOLDER_BASENAME # İkon sabitleri ve yedekleme klasörü adı
+from pm_zip_dialog import ZipContentsWindow # ZIP içeriği penceresi
 
 class FileBrowser:
     """Dosya tarayıcı ve klasör gezinme yöneticisi.

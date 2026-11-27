@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import tkinter as tk 
-from app_gui import App 
+from pm_app_gui import App 
 import platform
 
 if platform.system() == "Windows":

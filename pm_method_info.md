@@ -7,8 +7,8 @@ Python Program Manager; Python geliştiricilerinin betiklerini, projelerini ve m
 
 Mimari Yapı ve Tasarım Desenleri:
 - **Yönetici Deseni (Manager Pattern):** Uygulama mantığı merkezi bir `App` sınıfı etrafında modüler yöneticilere (`FileBrowser`, `DatabaseManager`, `ExecutionManager`, `FavoritesManager`, `HistoryManager`, `ThemeManager`, `ActionManager`, `SearchManager`, `PythonEditor`, `PythonAnalyzer`) delege edilmiştir.
-- **Merkezi Koordinatör (`app_gui.py`):** `App` sınıfı grafik arayüz bileşenlerini, menü çubuklarını ve alt panelleri oluşturup yönetici sınıflar arasındaki iletişimi koordine eder.
-- **Dahili Düzenleme ve Analiz:** Bağımsız pencereler olarak çalışan sözdizimi vurgulamalı `PythonEditor`, AST tabanlı `metod_analiz` / `PythonAnalyzer` araçları ve yerleşik `pm_markdown_viewer` içerir.
+- **Merkezi Koordinatör (`pm_app_gui.py`):** `App` sınıfı grafik arayüz bileşenlerini, menü çubuklarını ve alt panelleri oluşturup yönetici sınıflar arasındaki iletişimi koordine eder.
+- **Dahili Düzenleme ve Analiz:** Bağımsız pencereler olarak çalışan sözdizimi vurgulamalı `PythonEditor`, AST tabanlı `pm_metod_analiz` / `PythonAnalyzer` araçları ve yerleşik `pm_markdown_viewer` içerir.
 - **Kullanılan Kütüphaneler:** Grafik arayüz için `tkinter` ve `ttk`, yerel veri yönetimi için `sqlite3` ve `json`, kod analizi için `ast`, süreç yönetimi için `subprocess` ve `threading`, High-DPI desteği için `ctypes` kullanılır.
 
 ## 2. Klavye Kısayolları ve Etkileşimler
@@ -48,9 +48,9 @@ Uygulama durumunu, kullanıcı tercihlerini ve geçmişi saklamak için yerel SQ
 
 ## MODÜL VE YÖNTEM DETAYLARI
 
-### [action_manager.py](action_manager.py)
+### [pm_action_manager.py](pm_action_manager.py)
 
-**Modül Tanımı:** action_manager.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_action_manager.py modülü işlevsel görevleri yerine getirir.
 
 #### `ActionManager` (Sınıf)
 
@@ -120,9 +120,9 @@ ActionManager sınıfı, ilgili işlevleri ve süreçleri yönetir.
 
 ---
 
-### [app_gui.py](app_gui.py)
+### [pm_app_gui.py](pm_app_gui.py)
 
-**Modül Tanımı:** app_gui.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_app_gui.py modülü işlevsel görevleri yerine getirir.
 
 #### `App` (Sınıf)
 
@@ -378,7 +378,7 @@ Python Program Yöneticisi ana uygulama sınıfı.
 
 ---
 
-### [constants.py](constants.py)
+### [pm_constants.py](pm_constants.py)
 
 **Modül Tanımı:** Python Program Yöneticisi - Sabitler ve Enum Tanımları.
 
@@ -407,9 +407,9 @@ Arama modlarını tanımlar.
 
 ---
 
-### [custom_widgets.py](custom_widgets.py)
+### [pm_custom_widgets.py](pm_custom_widgets.py)
 
-**Modül Tanımı:** custom_widgets.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_custom_widgets.py modülü işlevsel görevleri yerine getirir.
 
 #### `ColoredContextMenu` (Sınıf)
 
@@ -443,9 +443,9 @@ Renkli simgeler ve modern görünümlü context menu.
 
 ---
 
-### [db_manager.py](db_manager.py)
+### [pm_db_manager.py](pm_db_manager.py)
 
-**Modül Tanımı:** db_manager.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_db_manager.py modülü işlevsel görevleri yerine getirir.
 
 #### `DatabaseManager` (Sınıf)
 
@@ -624,7 +624,7 @@ SQLite veritabanı işlemlerini yönetir.
 
 ---
 
-### [exclusion_utils.py](exclusion_utils.py)
+### [pm_exclusion_utils.py](pm_exclusion_utils.py)
 
 **Modül Tanımı:** Exclusion Utils - Merkezi Hariç Tutma Yardımcı Modülü.
 
@@ -673,9 +673,9 @@ Hariç tutma pattern'lerini yöneten merkezi sınıf.
 
 ---
 
-### [execution_manager.py](execution_manager.py)
+### [pm_execution_manager.py](pm_execution_manager.py)
 
-**Modül Tanımı:** execution_manager.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_execution_manager.py modülü işlevsel görevleri yerine getirir.
 
 #### `ExecutionManager` (Sınıf)
 
@@ -733,9 +733,9 @@ ExecutionManager sınıfı, ilgili işlevleri ve süreçleri yönetir.
 
 ---
 
-### [favorites_manager.py](favorites_manager.py)
+### [pm_favorites_manager.py](pm_favorites_manager.py)
 
-**Modül Tanımı:** favorites_manager.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_favorites_manager.py modülü işlevsel görevleri yerine getirir.
 
 #### `FavoritesManager` (Sınıf)
 
@@ -794,9 +794,9 @@ Favori dosyaların yönetimini sağlar.
 
 ---
 
-### [file_browser.py](file_browser.py)
+### [pm_file_browser.py](pm_file_browser.py)
 
-**Modül Tanımı:** file_browser.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_file_browser.py modülü işlevsel görevleri yerine getirir.
 
 #### `FileBrowser` (Sınıf)
 
@@ -878,9 +878,9 @@ Dosya tarayıcı ve klasör gezinme yöneticisi.
 
 ---
 
-### [history_manager.py](history_manager.py)
+### [pm_history_manager.py](pm_history_manager.py)
 
-**Modül Tanımı:** history_manager.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_history_manager.py modülü işlevsel görevleri yerine getirir.
 
 #### `HistoryManager` (Sınıf)
 
@@ -916,9 +916,9 @@ HistoryManager sınıfı, ilgili işlevleri ve süreçleri yönetir.
 
 ---
 
-### [icon_loader.py](icon_loader.py)
+### [pm_icon_loader.py](pm_icon_loader.py)
 
-**Modül Tanımı:** icon_loader.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_icon_loader.py modülü işlevsel görevleri yerine getirir.
 
 #### Bağımsız Fonksiyonlar
 
@@ -935,9 +935,9 @@ HistoryManager sınıfı, ilgili işlevleri ve süreçleri yönetir.
 
 ---
 
-### [metod_analiz.py](metod_analiz.py)
+### [pm_metod_analiz.py](pm_metod_analiz.py)
 
-**Modül Tanımı:** metod_analiz.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_metod_analiz.py modülü işlevsel görevleri yerine getirir.
 
 #### `MethodAnalyzer` (Sınıf)
 
@@ -1068,9 +1068,9 @@ MethodAnalyzer sınıfı, ilgili işlevleri ve süreçleri yönetir.
 
 ---
 
-### [operations.py](operations.py)
+### [pm_operations.py](pm_operations.py)
 
-**Modül Tanımı:** operations.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_operations.py modülü işlevsel görevleri yerine getirir.
 
 #### Bağımsız Fonksiyonlar
 
@@ -1151,8 +1151,9 @@ MethodAnalyzer sınıfı, ilgili işlevleri ve süreçleri yönetir.
     * `size_bytes`: Dosya veya bellek boyutu (bayt cinsinden int).
 
 * **`show_folder_properties(app, folder_path)`**
-  * **İşlevi:** Klasör özelliklerini hesaplar ve bir bilgi penceresinde görüntüler.
+  * **İşlevi:** Klasör özelliklerini (Python, HTML, ZIP ve MD dosya istatistikleri dahil) hesaplar ve bir bilgi penceresinde görüntüler.
   * **Parametreler:**
+    * `app`: Ana uygulama penceresi (`App`) örneği.
     * `folder_path`: Hedef klasörün dosya sistemindeki tam yolu.
 
 * **`open_window_settings_dialog(app)`**
@@ -1696,13 +1697,13 @@ MP3 çalma kontrollerini ve arayüz durum döngüsünü yöneten kontrolör sın
 
 ---
 
-### [python_analyzer.py](python_analyzer.py)
+### [pm_dependency_analyzer.py](pm_dependency_analyzer.py)
 
-**Modül Tanımı:** python_analyzer.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** `pm_dependency_analyzer.py` modülü proje bağımlılık analizi (`DependencyAnalyzer`) işlemlerini yerine getirir.
 
 #### `DependencyAnalyzer` (Sınıf)
 
-DependencyAnalyzer sınıfı, ilgili işlevleri ve süreçleri yönetir.
+Proje bağımlılıklarını (builtin, stdlib, yüklü ve eksik paketler) analiz eder.
 
   * **`__init__(self)`**
     * **İşlevi:** DependencyAnalyzer sınıfını ve gerekli bileşenlerini ilklendirir.
@@ -1766,29 +1767,15 @@ DependencyAnalyzer sınıfı, ilgili işlevleri ve süreçleri yönetir.
       * `project_path`: İncelenen projenin tam dosya yolu.
       * `requirements`: Projenin bağımlılık gereksinimlerini listeleyen veri yapısı veya metin.
 
-#### `PythonAnalyzer` (Sınıf)
+---
 
-Python dosyalarını analiz etmek için sınıf.
+### [pm_analyzer_ui.py](pm_analyzer_ui.py)
 
-  * **`__init__(self, app_instance)`**
-    * **İşlevi:** PythonAnalyzer sınıfını ve gerekli bileşenlerini ilklendirir.
+**Modül Tanımı:** `pm_analyzer_ui.py` modülü Python proje analizi sonuç penceresi ve sekmelerini oluşturan arayüz mixin sınıfını içerir.
 
-  * **`analyze_python_file(self, file_path)`**
-    * **İşlevi:** Python dosyasını ve bağımlı kullanıcı dosyalarını analiz eder ve sonuçları bir pencerede gösterir.
-    * **Parametreler:**
-      * `file_path`: İşlem yapılacak veya açılacak dosyanın mutlak dosya yolu.
+#### `PythonAnalyzerUIMixin` (Sınıf)
 
-  * **`_analyze_ast(self, tree, results)`**
-    * **İşlevi:** AST kullanarak kod yapısını analiz eder.
-    * **Parametreler:**
-      * `tree`: Tkinter ttk.Treeview ağaç bileşeni referansı.
-      * `results`: Arama, analiz veya çalıştırma işlemlerinden elde edilen sonuçlar listesi.
-
-  * **`_categorize_import(self, module_name, results)`**
-    * **İşlevi:** Import'u kategorize eder (builtin, third-party, user-defined).
-    * **Parametreler:**
-      * `module_name`: İncelenen veya başvurulan Python modülünün adı.
-      * `results`: Arama, analiz veya çalıştırma işlemlerinden elde edilen sonuçlar listesi.
+PythonAnalyzer için analiz sonuç penceresi ve sekmelerini oluşturan arayüz mixin sınıfı.
 
   * **`_show_analysis_results(self, file_path, results)`**
     * **İşlevi:** Proje analiz sonuçlarını yeni bir pencerede gösterir.
@@ -1832,22 +1819,55 @@ Python dosyalarını analiz etmek için sınıf.
       * `notebook`: Tkinter ttk.Notebook sekmeli panel bileşeni referansı.
       * `results`: Arama, analiz veya çalıştırma işlemlerinden elde edilen sonuçlar listesi.
 
+---
+
+### [pm_python_analyzer.py](pm_python_analyzer.py)
+
+**Modül Tanımı:** pm_python_analyzer.py modülü işlevsel görevleri yerine getirir.
+
+#### `PythonAnalyzer` (Sınıf)
+
+Python dosyalarını analiz etmek için sınıf.
+
+  * **`__init__(self, app_instance)`**
+    * **İşlevi:** PythonAnalyzer sınıfını ve gerekli bileşenlerini ilklendirir.
+
+  * **`analyze_python_file(self, file_path)`**
+    * **İşlevi:** Python dosyasını ve bağımlı kullanıcı dosyalarını analiz eder ve sonuçları bir pencerede gösterir.
+    * **Parametreler:**
+      * `file_path`: İşlem yapılacak veya açılacak dosyanın mutlak dosya yolu.
+
+  * **`_analyze_ast(self, tree, results, base_dir)`**
+    * **İşlevi:** AST kullanarak kod yapısını analiz eder.
+    * **Parametreler:**
+      * `tree`: Python `ast.parse` ile üretilen sözdizimi ağacı nesnesi.
+      * `results`: Tek dosya analiz sonuçlarının toplandığı sözlük.
+      * `base_dir`: Proje kök dizini yolu (yerel paket importlarını tanımak için opsiyonel).
+
+  * **`_categorize_import(self, module_name, results, base_dir)`**
+    * **İşlevi:** Import'u kategorize eder (builtin, third-party, user-defined).
+    * **Parametreler:**
+      * `module_name`: İçe aktarılan modül veya paket adı.
+      * `results`: Tek dosya analiz sonuçlarının toplandığı sözlük.
+      * `base_dir`: Proje kök dizini yolu (yerel paket klasörlerini tanımak için opsiyonel).
+
   * **`_discover_project_files(self, main_file_path)`**
     * **İşlevi:** Ana dosyadan başlayarak tüm kullanıcı tanımlı import dosyalarını keşfeder.
     * **Parametreler:**
       * `main_file_path`: Projenin ana giriş (main) dosyasının tam yolu.
 
   * **`_get_user_defined_imports(self, file_path, base_dir)`**
-    * **İşlevi:** Dosyadaki kullanıcı tanımlı importları bulur.
+    * **İşlevi:** Dosyadaki kullanıcı tanımlı importları bulur (paketler ve göreli importlar dahil).
     * **Parametreler:**
-      * `file_path`: İşlem yapılacak veya açılacak dosyanın mutlak dosya yolu.
-      * `base_dir`: Taramaların ve göreli dosya yollarının temel aldığı kök çalışma dizini.
+      * `file_path`: Import ifadeleri taranacak Python dosyasının tam yolu.
+      * `base_dir`: Projenin kök dizin yolu.
 
-  * **`_resolve_import_path(self, module_name, base_dir)`**
-    * **İşlevi:** Import adını dosya yoluna çevirir - sadece proje dizini içindeki dosyaları bulur.
+  * **`_resolve_import_path(self, module_name, base_dir, search_root)`**
+    * **İşlevi:** Import adını dosya yoluna çevirir; önce en spesifik paket/modül yolunu arar.
     * **Parametreler:**
-      * `module_name`: İncelenen veya başvurulan Python modülünün adı.
-      * `base_dir`: Taramaların ve göreli dosya yollarının temel aldığı kök çalışma dizini.
+      * `module_name`: Çözümlenecek noktalı veya tekil modül adı.
+      * `base_dir`: Proje sınır kontrolünde kullanılan kök dizin yolu.
+      * `search_root`: Göreli importlarda arama başlangıç klasörü (varsayılan `base_dir`).
 
   * **`_perform_project_analysis(self, main_file_path, all_files)`**
     * **İşlevi:** Proje dosyalarının toplu analizini yapar.
@@ -1855,16 +1875,17 @@ Python dosyalarını analiz etmek için sınıf.
       * `main_file_path`: Projenin ana giriş (main) dosyasının tam yolu.
       * `all_files`: İşlem görecek veya taranmış tüm dosyaların listesi.
 
-  * **`_perform_single_file_analysis(self, file_path)`**
+  * **`_perform_single_file_analysis(self, file_path, base_dir)`**
     * **İşlevi:** Tek dosyanın detaylı analizini yapar (eski _perform_analysis fonksiyonu).
     * **Parametreler:**
-      * `file_path`: İşlem yapılacak veya açılacak dosyanın mutlak dosya yolu.
+      * `file_path`: Analiz edilecek Python dosyasının tam yolu.
+      * `base_dir`: Proje kök dizini yolu (yerel paket importlarını sınıflandırmak için opsiyonel).
 
 ---
 
-### [python_editor.py](python_editor.py)
+### [pm_python_editor.py](pm_python_editor.py)
 
-**Modül Tanımı:** python_editor.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_python_editor.py modülü işlevsel görevleri yerine getirir.
 
 #### `PythonEditor` (Sınıf)
 
@@ -2055,9 +2076,9 @@ Python kod editörü penceresi.
 
 ---
 
-### [search_manager.py](search_manager.py)
+### [pm_search_manager.py](pm_search_manager.py)
 
-**Modül Tanımı:** search_manager.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_search_manager.py modülü işlevsel görevleri yerine getirir.
 
 #### `SearchManager` (Sınıf)
 
@@ -2107,9 +2128,9 @@ Dosya ve kelime arama işlemlerini yönetir.
 
 ---
 
-### [theme_manager.py](theme_manager.py)
+### [pm_theme_manager.py](pm_theme_manager.py)
 
-**Modül Tanımı:** theme_manager.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_theme_manager.py modülü işlevsel görevleri yerine getirir.
 
 #### `ThemeManager` (Sınıf)
 
@@ -2131,13 +2152,13 @@ Uygulama teması ve renk şeması yönetimini sağlar.
 
 ---
 
-### [ui_dialogs.py](ui_dialogs.py)
+### [pm_ui_dialogs.py](pm_ui_dialogs.py)
 
-**Modül Tanımı:** ui_dialogs.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_ui_dialogs.py modülü dosya/kelime arama sonuç pencereleri ve genel ayarlar penceresini içerir.
 
 #### `SearchResultsWindow` (Sınıf)
 
-SearchResultsWindow sınıfı, ilgili işlevleri ve süreçleri yönetir.
+Dosya arama sonuçlarını tablo halinde gösteren pencere sınıfı.
 
   * **`__init__(self, parent, found_files_details, pattern, root_folder_searched)`**
     * **İşlevi:** SearchResultsWindow sınıfını ve gerekli bileşenlerini ilklendirir.
@@ -2181,7 +2202,7 @@ SearchResultsWindow sınıfı, ilgili işlevleri ve süreçleri yönetir.
 
 #### `WordSearchResultsWindow` (Sınıf)
 
-WordSearchResultsWindow sınıfı, ilgili işlevleri ve süreçleri yönetir.
+Dosya içi kelime arama sonuçlarını gösteren pencere sınıfı.
 
   * **`__init__(self, app_instance, found_items, search_word, root_folder_searched)`**
     * **İşlevi:** WordSearchResultsWindow sınıfını ve gerekli bileşenlerini ilklendirir.
@@ -2210,9 +2231,38 @@ WordSearchResultsWindow sınıfı, ilgili işlevleri ve süreçleri yönetir.
   * **`_on_closing(self)`**
     * **İşlevi:** Kelime arama penceresi kapatılırken pencere boyutunu veritabanına kaydeder ve kaynakları temizler.
 
+#### `GeneralSettingsWindow` (Sınıf)
+
+Program geneli ayarlar için pencere sınıfı.
+
+  * **`__init__(self, app_instance)`**
+    * **İşlevi:** GeneralSettingsWindow sınıfını ve gerekli bileşenlerini ilklendirir.
+
+  * **`_on_save(self)`**
+    * **İşlevi:** Ayarları kaydet ve pencereyi kapat.
+
+  * **`_on_reset(self)`**
+    * **İşlevi:** Varsayılan değerlere sıfırla.
+
+  * **`_on_closing(self)`**
+    * **İşlevi:** Pencere kapatılırken geometriyi kaydet.
+
+#### Bağımsız Fonksiyonlar
+
+* **`format_file_size(size_bytes)`**
+  * **İşlevi:** Dosya boyutunu uygun birimle (KB, MB, GB) formatlı string olarak döndürür.
+  * **Parametreler:**
+    * `size_bytes`: Dosya veya bellek boyutu (bayt cinsinden int).
+
+---
+
+### [pm_zip_dialog.py](pm_zip_dialog.py)
+
+**Modül Tanımı:** pm_zip_dialog.py modülü ZIP arşiv içeriği görüntüleme ve çıkarma penceresini (`ZipContentsWindow`) içerir.
+
 #### `ZipContentsWindow` (Sınıf)
 
-ZipContentsWindow sınıfı, ilgili işlevleri ve süreçleri yönetir.
+ZIP arşivi içeriğini görüntüleyen ve dosya çıkarma/çalıştırma işlemleri sunan pencere sınıfı.
 
   * **`__init__(self, app_instance, zip_items_info, zip_filename, zip_file_path)`**
     * **İşlevi:** ZipContentsWindow sınıfını ve gerekli bileşenlerini ilklendirir.
@@ -2253,34 +2303,11 @@ ZipContentsWindow sınıfı, ilgili işlevleri ve süreçleri yönetir.
   * **`extract_file(self)`**
     * **İşlevi:** Seçili dosyayı ZIP'den kullanıcının seçtiği konuma çıkartır.
 
-#### `GeneralSettingsWindow` (Sınıf)
-
-Program geneli ayarlar için pencere sınıfı.
-
-  * **`__init__(self, app_instance)`**
-    * **İşlevi:** GeneralSettingsWindow sınıfını ve gerekli bileşenlerini ilklendirir.
-
-  * **`_on_save(self)`**
-    * **İşlevi:** Ayarları kaydet ve pencereyi kapat.
-
-  * **`_on_reset(self)`**
-    * **İşlevi:** Varsayılan değerlere sıfırla.
-
-  * **`_on_closing(self)`**
-    * **İşlevi:** Pencere kapatılırken geometriyi kaydet.
-
-#### Bağımsız Fonksiyonlar
-
-* **`format_file_size(size_bytes)`**
-  * **İşlevi:** Dosya boyutunu uygun birimle (KB, MB, GB) formatlı string olarak döndürür.
-  * **Parametreler:**
-    * `size_bytes`: Dosya veya bellek boyutu (bayt cinsinden int).
-
 ---
 
-### [ui_manager.py](ui_manager.py)
+### [pm_ui_manager.py](pm_ui_manager.py)
 
-**Modül Tanımı:** ui_manager.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_ui_manager.py modülü işlevsel görevleri yerine getirir.
 
 #### `UIManager` (Sınıf)
 
@@ -2300,9 +2327,9 @@ UIManager sınıfı, ilgili işlevleri ve süreçleri yönetir.
 
 ---
 
-### [ui_menus.py](ui_menus.py)
+### [pm_ui_menus.py](pm_ui_menus.py)
 
-**Modül Tanımı:** ui_menus.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_ui_menus.py modülü işlevsel görevleri yerine getirir.
 
 #### `DirectoryContextMenu` (Sınıf)
 
@@ -2323,8 +2350,40 @@ DirectoryContextMenu sınıfı, ilgili işlevleri ve süreçleri yönetir.
 
 ---
 
-### [utils.py](utils.py)
+### [pm_utils.py](pm_utils.py)
 
-**Modül Tanımı:** utils.py modülü işlevsel görevleri yerine getirir.
+**Modül Tanımı:** pm_utils.py modülü işlevsel görevleri yerine getirir.
+
+---
+
+### [pm_test_suite.py](pm_test_suite.py)
+
+**Modül Tanımı:** `pm_test_suite.py` modülü proje için izole regresyon birim testlerini içerir.
+
+#### `TestFolderProperties` (Sınıf)
+
+`show_folder_properties` fonksiyonu için izole regresyon testleri.
+
+  * **`test_show_folder_properties_includes_md_stats(self)`**
+    * **İşlevi:** MD dosyaları için dosya sayısı, toplam boyut ve satır sayısını doğrular.
+
+  * **`test_show_folder_properties_omits_md_when_no_md_files(self)`**
+    * **İşlevi:** Klasörde MD dosyası yoksa MD istatistik bloğunun eklenmediğini doğrular.
+
+#### `TestPythonAnalyzerDiscovery` (Sınıf)
+
+`PythonAnalyzer` çok klasörlü paket keşfi ve import kategorizasyonu için izole testler.
+
+  * **`test_discovers_nested_packages_submodules_and_relative_imports(self)`**
+    * **İşlevi:** Alt klasörlü paketlerde `__init__.py` engelini aşarak tüm bağlı dosyaları bulduğunu doğrular.
+
+  * **`test_categorizes_local_package_imports_as_user_defined(self)`**
+    * **İşlevi:** Alt paket importlarının `third_party` yerine `user_defined` olarak sınıflandırıldığını doğrular.
+
+  * **`test_split_submodules_compatibility(self)`**
+    * **İşlevi:** Alt modüllere bölünen `DependencyAnalyzer` ve `PythonAnalyzerUIMixin` uyumluluğunu doğrular.
+
+  * **`test_ui_dialogs_split_and_pm_prefix_convention(self)`**
+    * **İşlevi:** `ui_dialogs` bölmeleme uyumluluğunu ve tüm `.py` dosyalarının `pm_` ön ekini doğrular.
 
 ---

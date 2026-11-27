@@ -12,24 +12,24 @@ from datetime import datetime
 import sys
 
 # Yerel modüllerden importlar
-from utils import DB_NAME, DEFAULT_DARK_THEME_COLORS, ICON_FOLDER, ICON_PYTHON_FILE, ICON_COMPRESS, ICON_EXECUTABLE, ICON_UNKNOWN, ICON_DATABASE_FILE, ICON_ARROW_UP, ICON_ARROW_DOWN, BACKUP_FOLDER_BASENAME, ICON_MP3_FILE, ICON_PLAY_BUTTON, ICON_PAUSE_BUTTON, ICON_STOP_BUTTON
-from db_manager import DatabaseManager
-from ui_dialogs import SearchResultsWindow, WordSearchResultsWindow
-from favorites_manager import FavoritesManager
-from theme_manager import ThemeManager
-from history_manager import HistoryManager
-from file_browser import FileBrowser
-from search_manager import SearchManager
-from action_manager import ActionManager
-from icon_loader import load_all_icons
-from ui_manager import UIManager
-from execution_manager import ExecutionManager
-from python_analyzer import PythonAnalyzer, DependencyAnalyzer
-import operations
-from exclusion_utils import ExclusionManager
-from metod_analiz import MethodAnalyzer
-from python_editor import PythonEditor
-from custom_widgets import ColoredContextMenu
+from pm_utils import DB_NAME, DEFAULT_DARK_THEME_COLORS, ICON_FOLDER, ICON_PYTHON_FILE, ICON_COMPRESS, ICON_EXECUTABLE, ICON_UNKNOWN, ICON_DATABASE_FILE, ICON_ARROW_UP, ICON_ARROW_DOWN, BACKUP_FOLDER_BASENAME, ICON_MP3_FILE, ICON_PLAY_BUTTON, ICON_PAUSE_BUTTON, ICON_STOP_BUTTON
+from pm_db_manager import DatabaseManager
+from pm_ui_dialogs import SearchResultsWindow, WordSearchResultsWindow
+from pm_favorites_manager import FavoritesManager
+from pm_theme_manager import ThemeManager
+from pm_history_manager import HistoryManager
+from pm_file_browser import FileBrowser
+from pm_search_manager import SearchManager
+from pm_action_manager import ActionManager
+from pm_icon_loader import load_all_icons
+from pm_ui_manager import UIManager
+from pm_execution_manager import ExecutionManager
+from pm_python_analyzer import PythonAnalyzer, DependencyAnalyzer
+import pm_operations as operations
+from pm_exclusion_utils import ExclusionManager
+from pm_metod_analiz import MethodAnalyzer
+from pm_python_editor import PythonEditor
+from pm_custom_widgets import ColoredContextMenu
 
 # Yeni alt modüller (Modüler refactoring)
 from pm_mp3_controller import MP3Controller
@@ -474,7 +474,7 @@ class App(tk.Tk):
 
     def open_general_settings_dialog(self):
         """Genel ayarlar penceresini açar (Exclusion List vb.)."""
-        from ui_dialogs import GeneralSettingsWindow
+        from pm_ui_dialogs import GeneralSettingsWindow
         GeneralSettingsWindow(self)
 
     def open_window_settings_dialog(self):
@@ -484,7 +484,7 @@ class App(tk.Tk):
     def show_help(self):
         """Yardım penceresini gösterir."""
         import os, webbrowser
-        html_path = os.path.join(self.base_path, 'pymanager_help.html')
+        html_path = os.path.join(self.base_path, 'pm_help.html')
         if os.path.exists(html_path):
             webbrowser.open_new_tab(f'file:///{html_path.replace("\\","/")}')
         else:

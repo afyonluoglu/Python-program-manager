@@ -6,8 +6,8 @@ import os
 import threading # Arama thread'leri için
 
 # Yerel modüllerden importlar (App'den çağrılacakları için App'in importlarına benzer)
-from ui_dialogs import SearchResultsWindow, WordSearchResultsWindow
-import operations # operations.py'deki fonksiyonları kullanmak için
+from pm_ui_dialogs import SearchResultsWindow, WordSearchResultsWindow
+import pm_operations as operations # pm_operations.py'deki fonksiyonları kullanmak için
 
 class SearchManager:
     """Dosya ve kelime arama işlemlerini yönetir.

@@ -3,7 +3,7 @@
 import tkinter as tk
 from tkinter import ttk, messagebox, colorchooser
 
-from utils import DEFAULT_DARK_THEME_COLORS # utils'dan import
+from pm_utils import DEFAULT_DARK_THEME_COLORS # pm_utils'dan import
 
 class ThemeManager:
     """Uygulama teması ve renk şeması yönetimini sağlar.

@@ -3,7 +3,7 @@
 import os
 import tkinter as tk
 from tkinter import simpledialog, messagebox
-from custom_widgets import ColoredContextMenu
+from pm_custom_widgets import ColoredContextMenu
 
 
 def show_file_context_menu(app, event):

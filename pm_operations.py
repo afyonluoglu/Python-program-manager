@@ -16,7 +16,7 @@ try:
 except ImportError:
     _MSVCRT_AVAILABLE = False
 
-from exclusion_utils import ExclusionManager # Merkezi exclusion yönetimi
+from pm_exclusion_utils import ExclusionManager # Merkezi exclusion yönetimi
 
 # --- Sıkıştırma Yardımcı Thread Fonksiyonları ---
 def _compression_progress_reporter(stop_event, current_folder_ref):

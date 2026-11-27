@@ -2,7 +2,7 @@ import os
 import ast
 import tkinter as tk
 from tkinter import ttk
-from python_editor import PythonEditor
+from pm_python_editor import PythonEditor
 from pm_method_core import MethodVisitor, is_excluded_method, get_exclusion_reason, search_method_in_file
 
 
